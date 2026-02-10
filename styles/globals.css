@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --max-w: 1600px;
+}
+
+html,
+body,
+#__next {
+  height: 100%;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* (hero gradient removed - headerless layout) */
+
+/* Lightbox backdrop */
+.lightbox-backdrop {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+/* Masonry helpers consolidated below */
+
+/* button styles removed (no header/nav) */
+
+/* photo-card helper removed; using .photo-surface instead */
+/* gallery-bleed removed; gallery is centered using container width */
+
+/* Photo surface: preserve natural image ratio (width constrained, height auto) */
+.photo-surface {
+  width: 100%;
+  background-color: #f8fafc; /* subtle neutral while loading */
+  display: block;
+  overflow: hidden;
+}
+.photo-surface img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Subtle fade-up animation for category switching */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 260ms cubic-bezier(0.16, 0.84, 0.44, 1) both;
+}
+
+/* Slight tilt on some items to break strict grid rhythm */
+.tilt {
+  transform-origin: center;
+}
+.tilt img {
+  transform: rotate(-0.7deg);
+  transition: transform 220ms ease;
+}
+.tilt:hover img {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+/* Column-based masonry to avoid grid gaps */
+.masonry-columns {
+  column-gap: 24px; /* more breathing room between images */
+  column-count: 1; /* mobile: single column */
+  width: 100%;
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 24px;
+  display: inline-block;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .masonry-columns {
+    column-count: 2; /* tablet */
+  }
+}
+@media (min-width: 1024px) {
+  .masonry-columns {
+    column-count: 2; /* desktop: fewer columns for larger items */
+  }
+}
+@media (min-width: 1280px) {
+  .masonry-columns {
+    column-count: 3; /* wide screens: fewer columns for larger items */
+  }
+}
+
+/* (Removed forced variant aspect-ratios — images render at their natural dimensions) */
+
+/* Unsplash-like image surface: remove white cards, round corners, subtle shadow */
+.masonry-item {
+  background: transparent;
+}
+.masonry-item .photo-surface {
+  border-radius: 0; /* remove rounded corners */
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.06);
+}
+.masonry-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 260ms cubic-bezier(0.16, 0.84, 0.44, 1),
+    box-shadow 180ms ease;
+}
+.masonry-item:hover img {
+  transform: scale(1.03) translateY(-4px);
+}
+
+/* Photographer credit overlay (appears on hover) */
+.photo-overlay {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 6px; /* non-circular */
+  font-size: 12px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.masonry-item:hover .photo-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
